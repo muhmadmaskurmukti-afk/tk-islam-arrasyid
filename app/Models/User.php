@@ -42,4 +42,18 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+        public function gurus()
+    {
+        return $this->hasMany(Guru::class, 'id_admin');
+    }
+
+    public function beritas()
+    {
+        return $this->hasMany(Berita::class, 'id_admin');
+    }
+
+    public function galeris()
+    {
+        return $this->hasMany(Galeri::class, 'id_admin');
+    }
 }

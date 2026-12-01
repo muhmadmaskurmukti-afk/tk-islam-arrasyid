@@ -33,10 +33,13 @@ class GaleriController extends Controller
             $file->move(public_path('uploads/galeri'), $namaGambar);
         }
 
-        Galeri::create([
-            'judul' => $request->judul,
-            'gambar' => $namaGambar,
-        ]);
+        
+Galeri::create([
+    'judul' => $request->judul,
+    'gambar' => $namaGambar,
+    'id_admin' => auth()->id(),
+]);
+
 
         return redirect()->route('galeri.index')
             ->with('success', 'Data galeri berhasil ditambahkan.');
@@ -92,4 +95,10 @@ class GaleriController extends Controller
         return redirect()->route('galeri.index')
             ->with('success', 'Data galeri berhasil dihapus.');
     }
+    public function halamanPublik()
+{
+    $galeris = Galeri::all();
+
+    return view('halaman.galeri', compact('galeris'));
+}
 }

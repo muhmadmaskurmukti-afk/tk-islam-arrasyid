@@ -287,6 +287,41 @@
             </div>
 
 
+{{-- FOTO STRUKTUR ORGANISASI --}}
+
+<div class="mb-4">
+
+    <label class="form-label fw-bold">
+        <i class="bi bi-diagram-3 text-success me-1"></i>
+        Foto Struktur Organisasi
+    </label>
+
+    @if(file_exists(public_path('uploads/struktur/struktur-organisasi.jpg')))
+
+        <div class="mb-3">
+            <img
+                src="{{ asset('uploads/struktur/struktur-organisasi.jpg') }}"
+                width="400"
+                class="rounded-4 shadow-sm"
+                style="object-fit:contain;">
+        </div>
+
+    @endif
+
+    <input
+        type="file"
+        name="foto_struktur"
+        class="form-control"
+        accept="image/jpeg,image/png">
+
+    <small class="text-muted">
+        Upload foto struktur organisasi sekolah.
+    </small>
+
+</div>
+
+
+
             {{-- SAMBUTAN --}}
 
             <div class="mb-4">

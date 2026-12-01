@@ -35,10 +35,11 @@ class GuruController extends Controller
         }
 
         Guru::create([
-            'nama' => $request->nama,
-            'jabatan' => $request->jabatan,
-            'foto' => $namaFoto,
-        ]);
+    'nama' => $request->nama,
+    'jabatan' => $request->jabatan,
+    'foto' => $namaFoto,
+    'id_admin' => auth()->id(),
+]);
 
         return redirect()->route('guru.index')
             ->with('success', 'Data guru berhasil ditambahkan.');
@@ -96,4 +97,10 @@ class GuruController extends Controller
         return redirect()->route('guru.index')
             ->with('success', 'Data guru berhasil dihapus.');
     }
+    public function halamanPublik()
+{
+    $gurus = Guru::all();
+
+    return view('halaman.guru', compact('gurus'));
+}
 }

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 
 class KontakController extends Controller
 {
+   
     public function index()
     {
         $kontaks = Kontak::all();
@@ -65,4 +66,11 @@ class KontakController extends Controller
         return redirect()->route('kontak.index')
             ->with('success','Data kontak berhasil dihapus.');
     }
+
+    public function halamanPublik()
+{
+    $kontak = Kontak::first();
+
+    return view('halaman.kontak', compact('kontak'));
+}
 }

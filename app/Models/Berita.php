@@ -9,10 +9,16 @@ class Berita extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'judul',
-        'gambar',
-        'isi',
-        'tanggal',
-    ];
+    
+protected $fillable = [
+    'judul',
+    'gambar',
+    'isi',
+    'tanggal',
+    'id_admin',
+];
+public function admin()
+{
+    return $this->belongsTo(User::class, 'id_admin');
+}
 }

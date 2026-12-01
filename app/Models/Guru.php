@@ -9,9 +9,15 @@ class Guru extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'nama',
-        'jabatan',
-        'foto',
-    ];
+    
+protected $fillable = [
+    'nama',
+    'jabatan',
+    'foto',
+    'id_admin',
+];
+public function admin()
+{
+    return $this->belongsTo(User::class, 'id_admin');
+}
 }

@@ -21,7 +21,21 @@ use App\Http\Controllers\BeritaController;
 // ==========================
 
 Route::get('/', [DashboardController::class, 'index'])->name('home');
+// HALAMAN PROFIL UNTUK PENGUNJUNG
+Route::view('/sejarah', 'halaman.sejarah')->name('sejarah');
 
+Route::view('/visi-misi', 'halaman.visi-misi')->name('visi-misi');
+
+Route::view('/struktur', 'halaman.struktur')->name('struktur');
+
+Route::get('/guru-pengunjung', [GuruController::class, 'halamanPublik'])
+    ->name('halaman.guru');
+
+Route::get('/galeri-pengunjung', [GaleriController::class, 'halamanPublik'])
+    ->name('halaman.galeri');
+
+Route::get('/kontak-pengunjung', [KontakController::class, 'halamanPublik'])
+    ->name('halaman.kontak');
 
 // ==========================
 // HALAMAN ADMIN

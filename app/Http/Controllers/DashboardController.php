@@ -10,6 +10,12 @@ use App\Models\Berita;
 
 class DashboardController extends Controller
 {
+    public function publicContact()
+{
+    $kontak = Kontak::first();
+
+    return view('halaman.contact', compact('kontak'));
+}
     public function index()
     {
         $profil = Profil::first();

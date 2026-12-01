@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -169,28 +170,58 @@
                     </a>
                 </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('home') }}#profil">
-                        Profil
-                    </a>
-                </li>
+                
+<li class="nav-item dropdown">
+
+    <a class="nav-link dropdown-toggle"
+       href="#"
+       role="button"
+       data-bs-toggle="dropdown"
+       aria-expanded="false">
+        Profil
+    </a>
+
+    <ul class="dropdown-menu">
+
+        <li>
+            <a class="dropdown-item" href="{{ route('sejarah') }}">
+                Sejarah Sekolah
+            </a>
+        </li>
+
+        <li>
+            <a class="dropdown-item" href="{{ route('visi-misi') }}">
+                Visi & Misi
+            </a>
+        </li>
+
+
+        <a class="dropdown-item" href="{{ route('struktur') }}">
+    Struktur Organisasi
+</a>
+
+    </ul>
+
+</li>
+
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('home') }}#guru">
+                   <a class="nav-link" href="{{ route('halaman.guru') }}">
                         Guru
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('home') }}#galeri">
-                        Galeri
-                    </a>
+                    <a class="nav-link" href="{{ route('halaman.galeri') }}">
+    Galeri
+</a>
+                       
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('home') }}#kontak">
-                        Kontak
-                    </a>
+                    <a class="nav-link" href="{{ route('halaman.kontak') }}">
+    Kontak
+</a>
                 </li>
 
                 <li class="nav-item ms-lg-3 mt-2 mt-lg-0">

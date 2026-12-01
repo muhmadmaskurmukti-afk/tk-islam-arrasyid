@@ -35,12 +35,15 @@ class BeritaController extends Controller
             $request->gambar->move(public_path('uploads/berita'), $namaGambar);
         }
 
-        Berita::create([
-            'judul' => $request->judul,
-            'gambar' => $namaGambar,
-            'isi' => $request->isi,
-            'tanggal' => $request->tanggal,
-        ]);
+       
+Berita::create([
+    'judul' => $request->judul,
+    'gambar' => $namaGambar,
+    'isi' => $request->isi,
+    'tanggal' => $request->tanggal,
+    'id_admin' => auth()->id(),
+]);
+
 
         return redirect()->route('berita.index')
             ->with('success', 'Berita berhasil ditambahkan.');

@@ -120,6 +120,33 @@ class ProfilController extends Controller
             );
         }
 
+        // UPLOAD FOTO STRUKTUR ORGANISASI
+if ($request->hasFile('foto_struktur')) {
+
+    $folder = public_path('uploads/struktur');
+
+    if (!file_exists($folder)) {
+        mkdir($folder, 0755, true);
+    }
+
+    // Hapus foto struktur lama jika ada
+    foreach (['jpg', 'jpeg', 'png'] as $ext) {
+        $fileLama = $folder . '/struktur-organisasi.' . $ext;
+
+        if (file_exists($fileLama)) {
+            unlink($fileLama);
+        }
+    }
+
+    // Simpan foto struktur baru
+    $extension = $request->file('foto_struktur')->getClientOriginalExtension();
+
+    $request->file('foto_struktur')->move(
+        $folder,
+        'struktur-organisasi.' . $extension
+    );
+}
+
 
         /*
         |--------------------------------------------------------------------------
@@ -205,6 +232,8 @@ class ProfilController extends Controller
             'nama_kepsek' => 'nullable|max:100',
 
             'foto_kepsek' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+
+            'foto_struktur' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
 
             'sambutan' => 'nullable',
 
@@ -328,6 +357,31 @@ class ProfilController extends Controller
                 $namaFotoKepsek
             );
         }
+
+        // UPLOAD FOTO STRUKTUR ORGANISASI
+if ($request->hasFile('foto_struktur')) {
+
+    $folder = public_path('uploads/struktur');
+
+    if (!file_exists($folder)) {
+        mkdir($folder, 0755, true);
+    }
+
+    foreach (['jpg', 'jpeg', 'png'] as $ext) {
+        $fileLama = $folder . '/struktur-organisasi.' . $ext;
+
+        if (file_exists($fileLama)) {
+            unlink($fileLama);
+        }
+    }
+
+    $extension = $request->file('foto_struktur')->getClientOriginalExtension();
+
+    $request->file('foto_struktur')->move(
+        $folder,
+        'struktur-organisasi.' . $extension
+    );
+}
 
 
         /*

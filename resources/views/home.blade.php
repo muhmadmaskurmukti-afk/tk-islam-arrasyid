@@ -75,6 +75,103 @@ use Illuminate\Support\Str;
     </div>
 
 </section>
+
+
+{{-- ===================================================== --}}
+{{-- SAMBUTAN KEPALA SEKOLAH --}}
+{{-- ===================================================== --}}
+
+@if($profil)
+
+<section id="profil" class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="badge bg-success px-3 py-2 rounded-pill">
+                Tentang Kami
+            </span>
+
+            <h2 class="fw-bold text-success mt-3">
+                Sambutan Kepala Sekolah
+            </h2>
+
+            <p class="text-muted">
+                Sambutan Kepala TK Islam Arrasyid
+            </p>
+
+        </div>
+
+
+        <div class="row align-items-center">
+
+            {{-- FOTO KEPALA SEKOLAH --}}
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+
+                @if($profil->foto_kepsek)
+
+                    <img src="{{ asset('uploads/kepsek/'.$profil->foto_kepsek) }}"
+                         class="kepsek-img img-fluid"
+                         alt="Kepala Sekolah">
+
+                @else
+
+                    <div class="alert alert-warning">
+                        Foto Kepala Sekolah belum tersedia.
+                    </div>
+
+                @endif
+
+
+                <h4 class="fw-bold mt-3 mb-1">
+                    {{ $profil->nama_kepsek ?? 'Kepala Sekolah' }}
+                </h4>
+
+                <p class="text-muted">
+                    Kepala TK Islam Arrasyid
+                </p>
+
+            </div>
+
+
+            {{-- SAMBUTAN --}}
+            <div class="col-md-8">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body p-4 p-md-5">
+
+                        <div class="quote-icon mb-3">
+                            ❝
+                        </div>
+
+                        <h4 class="fw-bold text-success mb-4">
+                            Assalamu'alaikum Warahmatullahi Wabarakatuh
+                        </h4>
+
+                        <div class="sambutan-text">
+
+                            {!! nl2br(e($profil->sambutan)) !!}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+@endif
+
+
+
 {{-- ============================= --}}
 {{-- PROFIL SEKOLAH --}}
 {{-- ============================= --}}
@@ -203,338 +300,7 @@ use Illuminate\Support\Str;
 
 </section>
 
-{{-- ===================================================== --}}
-{{-- SAMBUTAN KEPALA SEKOLAH --}}
-{{-- ===================================================== --}}
 
-@if($profil)
-
-<section id="profil" class="py-5 bg-light">
-
-    <div class="container">
-
-        <div class="text-center mb-5">
-
-            <span class="badge bg-success px-3 py-2 rounded-pill">
-                Tentang Kami
-            </span>
-
-            <h2 class="fw-bold text-success mt-3">
-                Sambutan Kepala Sekolah
-            </h2>
-
-            <p class="text-muted">
-                Sambutan Kepala TK Islam Arrasyid
-            </p>
-
-        </div>
-
-
-        <div class="row align-items-center">
-
-            {{-- FOTO KEPALA SEKOLAH --}}
-            <div class="col-md-4 text-center mb-4 mb-md-0">
-
-                @if($profil->foto_kepsek)
-
-                    <img src="{{ asset('uploads/kepsek/'.$profil->foto_kepsek) }}"
-                         class="kepsek-img img-fluid"
-                         alt="Kepala Sekolah">
-
-                @else
-
-                    <div class="alert alert-warning">
-                        Foto Kepala Sekolah belum tersedia.
-                    </div>
-
-                @endif
-
-
-                <h4 class="fw-bold mt-3 mb-1">
-                    {{ $profil->nama_kepsek ?? 'Kepala Sekolah' }}
-                </h4>
-
-                <p class="text-muted">
-                    Kepala TK Islam Arrasyid
-                </p>
-
-            </div>
-
-
-            {{-- SAMBUTAN --}}
-            <div class="col-md-8">
-
-                <div class="card border-0 shadow-sm rounded-4">
-
-                    <div class="card-body p-4 p-md-5">
-
-                        <div class="quote-icon mb-3">
-                            ❝
-                        </div>
-
-                        <h4 class="fw-bold text-success mb-4">
-                            Assalamu'alaikum Warahmatullahi Wabarakatuh
-                        </h4>
-
-                        <div class="sambutan-text">
-
-                            {!! nl2br(e($profil->sambutan)) !!}
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-@endif
-
-
-
-{{-- ===================================================== --}}
-{{-- VISI & MISI --}}
-{{-- ===================================================== --}}
-
-<section class="py-5">
-
-    <div class="container">
-
-        <div class="text-center mb-5">
-
-            <span class="badge bg-success px-3 py-2 rounded-pill">
-                Profil Sekolah
-            </span>
-
-            <h2 class="fw-bold text-success mt-3">
-                Visi & Misi
-            </h2>
-
-            <p class="text-muted">
-                Komitmen kami dalam memberikan pendidikan terbaik.
-            </p>
-
-        </div>
-
-
-        <div class="row">
-
-            {{-- VISI --}}
-            <div class="col-md-6 mb-4">
-
-                <div class="info-card h-100">
-
-                    <div class="icon-box bg-success">
-                        🎯
-                    </div>
-
-                    <h4 class="fw-bold text-success mt-3">
-                        Visi
-                    </h4>
-
-                    <p class="text-muted">
-                        Menjadi lembaga pendidikan anak usia dini yang
-                        islami, berkualitas, kreatif, mandiri,
-                        dan berakhlak mulia.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            {{-- MISI --}}
-            <div class="col-md-6 mb-4">
-
-                <div class="info-card h-100">
-
-                    <div class="icon-box bg-warning">
-                        ⭐
-                    </div>
-
-                    <h4 class="fw-bold text-success mt-3">
-                        Misi
-                    </h4>
-
-                    <ul class="text-muted">
-
-                        <li>
-                            Menanamkan nilai-nilai Islam sejak usia dini.
-                        </li>
-
-                        <li>
-                            Mengembangkan kreativitas dan potensi anak.
-                        </li>
-
-                        <li>
-                            Membentuk karakter disiplin, mandiri,
-                            dan bertanggung jawab.
-                        </li>
-
-                        <li>
-                            Menciptakan lingkungan belajar yang aman,
-                            nyaman, dan menyenangkan.
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-{{-- ===================================================== --}}
-{{-- GURU --}}
-{{-- ===================================================== --}}
-
-<section id="guru" class="py-5 bg-light">
-
-    <div class="container">
-
-        <div class="text-center mb-5">
-
-            <span class="badge bg-success px-3 py-2 rounded-pill">
-                Tenaga Pendidik
-            </span>
-
-            <h2 class="fw-bold text-success mt-3">
-                Guru Kami
-            </h2>
-
-            <p class="text-muted">
-                Tenaga pendidik yang profesional, ramah, dan berpengalaman.
-            </p>
-
-        </div>
-
-
-        <div class="row">
-
-            @forelse($guru as $item)
-
-                <div class="col-md-4 col-lg-3 mb-4">
-
-                    <div class="card teacher-card border-0 shadow-sm rounded-4 h-100">
-
-                        <img src="{{ asset('uploads/guru/'.$item->foto) }}"
-                             class="card-img-top teacher-img"
-                             alt="{{ $item->nama }}">
-
-                        <div class="card-body text-center">
-
-                            <h5 class="fw-bold">
-                                {{ $item->nama }}
-                            </h5>
-
-                            <span class="badge bg-success px-3 py-2">
-                                {{ ucfirst($item->jabatan) }}
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            @empty
-
-                <div class="col-12">
-
-                    <div class="alert alert-warning text-center">
-                        Belum ada data guru.
-                    </div>
-
-                </div>
-
-            @endforelse
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-{{-- ===================================================== --}}
-{{-- GALERI --}}
-{{-- ===================================================== --}}
-
-<section id="galeri" class="py-5">
-
-    <div class="container">
-
-        <div class="text-center mb-5">
-
-            <span class="badge bg-success px-3 py-2 rounded-pill">
-                Dokumentasi
-            </span>
-
-            <h2 class="fw-bold text-success mt-3">
-                Galeri Kegiatan
-            </h2>
-
-            <p class="text-muted">
-                Dokumentasi berbagai kegiatan TK Islam Arrasyid.
-            </p>
-
-        </div>
-
-
-        <div class="row">
-
-            @forelse($galeri as $item)
-
-                <div class="col-md-4 mb-4">
-
-                    <div class="card gallery-card border-0 shadow-sm rounded-4 overflow-hidden">
-
-                        <img src="{{ asset('uploads/galeri/'.$item->gambar) }}"
-                             class="gallery-img"
-                             alt="{{ $item->judul }}">
-
-                        <div class="card-body text-center">
-
-                            <h5 class="fw-bold mb-0">
-                                {{ $item->judul }}
-                            </h5>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            @empty
-
-                <div class="col-12">
-
-                    <div class="alert alert-warning text-center">
-                        Belum ada foto galeri.
-                    </div>
-
-                </div>
-
-            @endforelse
-
-        </div>
-
-    </div>
-
-</section>
 
 
 
@@ -632,113 +398,6 @@ use Illuminate\Support\Str;
 
 </section>
 
-
-
-{{-- ===================================================== --}}
-{{-- KONTAK --}}
-{{-- ===================================================== --}}
-
-<section id="kontak" class="py-5">
-
-    <div class="container">
-
-        <div class="text-center mb-5">
-
-            <span class="badge bg-success px-3 py-2 rounded-pill">
-                Hubungi Kami
-            </span>
-
-            <h2 class="fw-bold text-success mt-3">
-                Kontak Sekolah
-            </h2>
-
-            <p class="text-muted">
-                Silakan menghubungi kami untuk informasi lebih lanjut.
-            </p>
-
-        </div>
-
-
-        @if($kontak)
-
-            <div class="row">
-
-                {{-- INFORMASI KONTAK --}}
-                <div class="col-md-5 mb-4">
-
-                    <div class="card contact-card border-0 shadow-sm rounded-4 h-100">
-
-                        <div class="card-body p-4">
-
-                            <h4 class="fw-bold text-success mb-4">
-                                Informasi Sekolah
-                            </h4>
-
-
-                            <div class="contact-item">
-
-                                <strong>📍 Alamat</strong>
-
-                                <p class="text-muted mt-1">
-                                    {{ $kontak->alamat }}
-                                </p>
-
-                            </div>
-
-
-                            <div class="contact-item">
-
-                                <strong>📞 Telepon</strong>
-
-                                <p class="text-muted mt-1">
-                                    {{ $kontak->telepon }}
-                                </p>
-
-                            </div>
-
-
-                            <div class="contact-item">
-
-                                <strong>📧 Email</strong>
-
-                                <p class="text-muted mt-1">
-                                    {{ $kontak->email }}
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                {{-- MAP --}}
-                <div class="col-md-7">
-
-                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-
-                        <iframe
-                            src="{{ $kontak->maps }}"
-                            width="100%"
-                            height="400"
-                            style="border:0;"
-                            allowfullscreen
-                            loading="lazy">
-                        </iframe>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        @endif
-
-    </div>
-
-</section>
 
 
 
