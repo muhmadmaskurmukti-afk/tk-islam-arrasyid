@@ -39,9 +39,10 @@
                 </a>
             @endif
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
+            <button type="submit"
+    class="w-full mt-5 py-3 rounded-xl bg-green-800 hover:bg-green-900 text-white font-bold text-base shadow-none transition">
+    Masuk
+</button>
         </div>
     </form>
 </x-guest-layout>

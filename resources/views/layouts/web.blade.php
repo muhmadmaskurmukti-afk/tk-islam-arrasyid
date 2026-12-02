@@ -88,6 +88,14 @@
             transition: 0.3s;
         }
 
+        /* PROFIL DROPDOWN HOVER */
+@media (min-width: 992px) {
+    .navbar-custom .dropdown:hover > .dropdown-menu {
+        display: block;
+        margin-top: 0;
+    }
+}
+
         .footer a:hover {
             color: #ffc107 !important;
             padding-left: 5px;

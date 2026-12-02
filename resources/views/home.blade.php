@@ -23,16 +23,13 @@ use Illuminate\Support\Str;
             <div class="col-md-7">
 
                 <span class="badge bg-warning text-dark px-3 py-2 mb-3 rounded-pill">
-                    🌟 Selamat Datang
+                    🌟 Selamat Datang Di Website
                 </span>
 
                 <h1 class="display-3 fw-bold text-white">
                     {{ $profil->nama_tk ?? 'TK Islam Arrasyid' }}
                 </h1>
 
-                <p class="lead text-white mt-3">
-                    {{ $profil->deskripsi ?? 'Membentuk generasi islami, cerdas, kreatif, dan berakhlak mulia.' }}
-                </p>
 
                 <div class="mt-4">
 
@@ -89,9 +86,7 @@ use Illuminate\Support\Str;
 
         <div class="text-center mb-5">
 
-            <span class="badge bg-success px-3 py-2 rounded-pill">
-                Tentang Kami
-            </span>
+            
 
             <h2 class="fw-bold text-success mt-3">
                 Sambutan Kepala Sekolah
