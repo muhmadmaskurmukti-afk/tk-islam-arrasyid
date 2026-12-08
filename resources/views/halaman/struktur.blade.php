@@ -10,9 +10,7 @@
             Struktur Organisasi
         </h2>
 
-        <p class="text-muted">
-            Struktur Organisasi TK Islam Arrasyid
-        </p>
+        
     </div>
 
     <div class="text-center">

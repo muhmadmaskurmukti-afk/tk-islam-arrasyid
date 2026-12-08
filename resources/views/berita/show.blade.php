@@ -14,9 +14,8 @@
                 @if($berita->gambar)
 
                     <img src="{{ asset('uploads/berita/'.$berita->gambar) }}"
-                         class="w-100"
-                         style="height:450px; object-fit:cover;">
-
+     class="w-100"
+     style="height:auto; object-fit:contain; display:block;">
                 @endif
 
 

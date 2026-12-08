@@ -50,9 +50,12 @@ Berita::create([
     }
 
     public function show(Berita $berita)
-    {
-        return view('berita.show', compact('berita'));
-    }
+{
+    $profil = \App\Models\Profil::first();
+    $kontak = \App\Models\Kontak::first();
+
+    return view('berita.show', compact('berita', 'profil', 'kontak'));
+}
 
     public function edit(Berita $berita)
     {

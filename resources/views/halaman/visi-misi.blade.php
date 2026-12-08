@@ -13,16 +13,18 @@
     <div class="card border-0 shadow-sm p-4 mb-4">
         <h4 class="text-success fw-bold mb-3">Visi Sekolah</h4>
         <p>
-            <!-- Masukkan visi asli TK Islam Arrasyid di sini -->
+            "Terwujudnya Anak didik yang beriman,bertaqwa, sehat, dan berakhlakul karimah"
         </p>
     </div>
 
     <div class="card border-0 shadow-sm p-4">
         <h4 class="text-success fw-bold mb-3">Misi Sekolah</h4>
         <ol>
-            <li><!-- Misi pertama --></li>
-            <li><!-- Misi kedua --></li>
-            <li><!-- Misi ketiga --></li>
+            <li>Membimbing anak didik dalam melakukan ibadah</li>
+            <li>Menanamkan nilai-nilai dasar agama islam dan perilaku melalui keteladanan</li>
+            <li>Memberikan nilai pengetahuan agar berkembang sesuai usia</li>
+            <li>Mengembangankan kemampuan sesuai dengan minat dan bakat yang dimiliki</li>
+            <li>Membiasakan anak didik untuk selalu hidup sehat dan mencintai lingkungan</li>
         </ol>
     </div>
 

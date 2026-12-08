@@ -97,10 +97,12 @@ class GuruController extends Controller
         return redirect()->route('guru.index')
             ->with('success', 'Data guru berhasil dihapus.');
     }
-    public function halamanPublik()
+   public function halamanPublik()
 {
     $gurus = Guru::all();
+    $profil = \App\Models\Profil::first();
+    $kontak = \App\Models\Kontak::first();
 
-    return view('halaman.guru', compact('gurus'));
+    return view('halaman.guru', compact('gurus', 'profil', 'kontak'));
 }
 }

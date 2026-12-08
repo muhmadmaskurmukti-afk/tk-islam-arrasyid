@@ -45,10 +45,15 @@ Galeri::create([
             ->with('success', 'Data galeri berhasil ditambahkan.');
     }
 
-    public function show(Galeri $galeri)
-    {
-        //
-    }
+   public function show($id)
+{
+    $galeri = Galeri::findOrFail($id);
+
+    $profil = \App\Models\Profil::first();
+    $kontak = \App\Models\Kontak::first();
+
+    return view('halaman.galeri-detail', compact('galeri', 'profil', 'kontak'));
+}
 
     public function edit(Galeri $galeri)
     {
@@ -95,10 +100,12 @@ Galeri::create([
         return redirect()->route('galeri.index')
             ->with('success', 'Data galeri berhasil dihapus.');
     }
-    public function halamanPublik()
+   public function halamanPublik()
 {
     $galeris = Galeri::all();
+    $profil = \App\Models\Profil::first();
+    $kontak = \App\Models\Kontak::first();
 
-    return view('halaman.galeri', compact('galeris'));
+    return view('halaman.galeri', compact('galeris', 'profil', 'kontak'));
 }
 }

@@ -11,6 +11,7 @@
     <title>TK Islam Arrasyid</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
 
@@ -208,6 +209,10 @@
     Struktur Organisasi
 </a>
 
+<a class="dropdown-item" href="{{ route('tata-tertib') }}">
+    Tata Tertib
+</a>
+
     </ul>
 
 </li>
@@ -230,18 +235,15 @@
                     <a class="nav-link" href="{{ route('halaman.kontak') }}">
     Kontak
 </a>
-                </li>
+<li class="nav-item ms-lg-2">
+    <a href="{{ route('login') }}"
+       class="nav-link text-secondary"
+       title="Login Admin"
+       aria-label="Login Admin">
+        <i class="bi bi-person-lock"></i>
+    </a>
+</li>
 
-                <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-
-                    <a href="{{ route('login') }}"
-                       class="btn btn-warning login-btn">
-
-                        🔐 Login Admin
-
-                    </a>
-
-                </li>
 
             </ul>
 
@@ -263,111 +265,26 @@
 
 {{-- FOOTER --}}
 
-<footer class="footer py-5">
+<footer class="bg-success text-white py-4 mt-5">
+    <div class="container text-center">
 
-    <div class="container">
+        <h5 class="fw-bold mb-2">
+            TK Islam Arrasyid
+        </h5>
 
-        <div class="row">
+        <p class="mb-2 small">
+            Mendidik dengan ilmu, membimbing dengan akhlak.
+        </p>
 
-            {{-- TENTANG --}}
+        <hr class="border-white opacity-50">
 
-            <div class="col-md-4 mb-4">
-
-                <h4>
-                    TK Islam Arrasyid
-                </h4>
-
-                <p>
-
-                    Membentuk Generasi Islami,
-                    Cerdas, Kreatif, dan Berakhlak Mulia.
-
-                </p>
-
-            </div>
-
-
-            {{-- KONTAK --}}
-
-            <div class="col-md-4 mb-4">
-
-                <h4>
-                    Kontak
-                </h4>
-
-                @if(isset($kontak) && $kontak)
-
-                    <p>
-                        📍 {{ $kontak->alamat }}
-                    </p>
-
-                    <p>
-                        📞 {{ $kontak->telepon }}
-                    </p>
-
-                    <p>
-                        📧 {{ $kontak->email }}
-                    </p>
-
-                @endif
-
-            </div>
-
-
-            {{-- MENU --}}
-
-            <div class="col-md-4 mb-4">
-
-                <h4>
-                    Menu
-                </h4>
-
-                <p>
-                    <a href="{{ route('home') }}#profil"
-                       class="text-white text-decoration-none">
-                        Profil
-                    </a>
-                </p>
-
-                <p>
-                    <a href="{{ route('home') }}#guru"
-                       class="text-white text-decoration-none">
-                        Guru
-                    </a>
-                </p>
-
-                <p>
-                    <a href="{{ route('home') }}#galeri"
-                       class="text-white text-decoration-none">
-                        Galeri
-                    </a>
-                </p>
-
-                <p>
-                    <a href="{{ route('home') }}#kontak"
-                       class="text-white text-decoration-none">
-                        Kontak
-                    </a>
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <hr class="border-light">
-
-
-        <div class="text-center footer-bottom">
-
-            © {{ date('Y') }} TK Islam Arrasyid.
-            All Rights Reserved.
-
-        </div>
+        <p class="mb-0 small">
+            &copy; {{ date('Y') }} TK Islam Arrasyid. Semua Hak Dilindungi.
+        </p>
 
     </div>
-
 </footer>
+
 
 
 {{-- BOOTSTRAP JS --}}

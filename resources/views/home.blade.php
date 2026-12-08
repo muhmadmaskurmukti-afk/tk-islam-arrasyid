@@ -38,7 +38,7 @@ use Illuminate\Support\Str;
                         Lihat Profil
                     </a>
 
-                    <a href="#kontak"
+                    <a href="{{ route('halaman.kontak') }}"
                        class="btn btn-outline-light btn-lg px-4 rounded-pill">
                         Hubungi Kami
                     </a>
@@ -80,7 +80,7 @@ use Illuminate\Support\Str;
 
 @if($profil)
 
-<section id="profil" class="py-5 bg-light">
+<section id="sambutan" class="py-5 bg-light">
 
     <div class="container">
 
@@ -92,10 +92,7 @@ use Illuminate\Support\Str;
                 Sambutan Kepala Sekolah
             </h2>
 
-            <p class="text-muted">
-                Sambutan Kepala TK Islam Arrasyid
-            </p>
-
+           
         </div>
 
 
@@ -208,8 +205,10 @@ use Illuminate\Support\Str;
                         class="img-fluid rounded-4 shadow"
                         style="
                             width:100%;
-                            height:360px;
-                            object-fit:cover;
+                            height:auto;
+                            object-fit:contain;
+                            display:block;
+                            
                         "
                         alt="Foto {{ $profil->nama_tk }}">
 
@@ -263,18 +262,7 @@ use Illuminate\Support\Str;
                 </p>
 
 
-                <div class="mt-4">
-
-                    <span
-                        class="badge bg-success-subtle text-success px-3 py-2">
-
-                        <i class="bi bi-mortarboard-fill me-1"></i>
-
-                        Pendidikan Anak Usia Dini
-
-                    </span>
-
-                </div>
+                
 
             </div>
 
@@ -677,13 +665,10 @@ use Illuminate\Support\Str;
 
 
 .news-img {
-
     width: 100%;
-
-    height: 220px;
-
-    object-fit: cover;
-
+    height: auto;
+    object-fit: contain;
+    display: block;
 }
 
 
@@ -723,6 +708,12 @@ html {
 
 
 </style>
+<script>
+    if (window.location.hash) {
+        history.replaceState(null, null, window.location.pathname);
+        window.scrollTo(0, 0);
+    }
+</script>
 
 
 @endsection

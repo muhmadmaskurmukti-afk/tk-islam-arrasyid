@@ -9,10 +9,11 @@ class KontakController extends Controller
 {
    
     public function index()
-    {
-        $kontaks = Kontak::all();
-        return view('kontak.index', compact('kontaks'));
-    }
+{
+    $kontak = Kontak::first();
+
+    return view('kontak.index', compact('kontak'));
+}
 
     public function create()
     {
@@ -67,10 +68,11 @@ class KontakController extends Controller
             ->with('success','Data kontak berhasil dihapus.');
     }
 
-    public function halamanPublik()
+   public function halamanPublik()
 {
     $kontak = Kontak::first();
+    $profil = \App\Models\Profil::first();
 
-    return view('halaman.kontak', compact('kontak'));
+    return view('halaman.kontak', compact('kontak', 'profil'));
 }
 }

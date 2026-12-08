@@ -16,10 +16,10 @@
         </h4>
 
         <p>
-            TK Islam Arrasyid merupakan lembaga pendidikan
-            anak usia dini yang berkomitmen memberikan pendidikan
-            terbaik serta membentuk generasi yang cerdas,
-            kreatif, mandiri, dan berakhlak mulia.
+            TK Islam Ar Rasyid merupakan lembaga pendidikan anak usia dini swasta berbasis Islam yang berlokasi di Kecamatan Rajeg, Kabupaten Tangerang, Banten. TK Islam Ar Rasyid didirikan pada 12 Februari 2019 dan mulai beroperasi pada 7 Oktober 2019. Lembaga ini berfokus pada pendidikan dan pengembangan potensi anak usia dini melalui kegiatan pembelajaran yang edukatif dan menyenangkan. TK Islam Ar Rasyid juga berperan dalam menanamkan nilai-nilai keislaman, membentuk karakter, serta mengembangkan kemampuan dasar anak sebagai bekal untuk melanjutkan pendidikan ke jenjang sekolah dasar.
+            
+    
+            
         </p>
 
         <p>

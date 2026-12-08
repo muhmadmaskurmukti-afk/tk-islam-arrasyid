@@ -14,17 +14,20 @@
 
     <div class="row g-4">
 
-        @forelse($galeris as $galeri)
+    @forelse($galeris as $galeri)
 
-            <div class="col-md-4 col-lg-3">
-                <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
-
+        <div class="col-md-4 col-lg-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
                     @if($galeri->gambar)
-                        <img
-                            src="{{ asset('uploads/galeri/'.$galeri->gambar) }}"
-                            alt="{{ $galeri->judul }}"
-                            class="w-100"
-                            style="height: 220px; object-fit: cover;">
+                        <a href="{{ route('galeri.show', $galeri->id) }}">
+    
+<a href="{{ route('galeri.show', $galeri->id) }}">
+    <img
+        src="{{ asset('uploads/galeri/'.$galeri->gambar) }}"
+        alt="{{ $galeri->judul }}"
+        class="w-100"
+        style="height:220px; object-fit:cover;">
+</a>
                     @else
                         <div class="bg-light d-flex align-items-center justify-content-center"
                              style="height: 220px;">
