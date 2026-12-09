@@ -55,7 +55,7 @@ Route::get('/guru-pengunjung', [GuruController::class, 'halamanPublik'])
 
 Route::get('/galeri-pengunjung', [GaleriController::class, 'halamanPublik'])
     ->name('halaman.galeri');
-    Route::get('/galeri-detail/{id}', [GaleriController::class, 'show'])->name('galeri.show');
+    
 
 Route::get('/kontak-pengunjung', [KontakController::class, 'halamanPublik'])
     ->name('halaman.kontak');
